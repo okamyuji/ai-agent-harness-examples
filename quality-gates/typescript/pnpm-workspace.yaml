@@ -6,4 +6,4 @@ allowBuilds: {}
 # @stryker-mutator/core 10.1.1 pulls vulnerable qs and minimatch; drop these once it updates.
 overrides:
   qs: 6.17.1
-  minimatch: 11.0.5
+  minimatch: 11.0.8
