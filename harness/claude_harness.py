@@ -46,12 +46,15 @@ def run(task: str) -> int:
     gate_retries = 0
 
     for _ in range(MAX_TURNS):
-        response = client.messages.create(
+        # On a policy refusal the API reruns the same request on a fallback model it picks by refusal category.
+        response = client.beta.messages.create(
             model=MODEL,
             max_tokens=16000,
             system=SYSTEM,
             tools=TOOLS,
             output_config={"effort": "high"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
             messages=messages,
         )
         messages.append({"role": "assistant", "content": response.content})

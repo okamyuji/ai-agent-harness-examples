@@ -40,7 +40,7 @@ class FakeAPI:
 
 def claude_client(responses):
     api = FakeAPI(responses)
-    return api, NS(messages=api)
+    return api, NS(beta=NS(messages=api))
 
 
 def openai_client(responses):
@@ -97,6 +97,11 @@ class ClaudeHarnessTest(unittest.TestCase):
     def test_refusal_stops_with_code_2(self):
         code, _ = self.run_with([NS(stop_reason="refusal", content=[])], [])
         self.assertEqual(code, 2)
+
+    def test_requests_ask_for_the_server_side_fallback(self):
+        _, api = self.run_with([end_turn("done")], [(True, "exit=0")])
+        self.assertEqual(api.requests[0]["fallbacks"], "default")
+        self.assertEqual(api.requests[0]["betas"], ["server-side-fallback-2026-07-01"])
 
 
 class OpenAIHarnessTest(unittest.TestCase):
